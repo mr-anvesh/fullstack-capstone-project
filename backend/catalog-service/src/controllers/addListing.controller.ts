@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
-import { PropertySchema } from '../schemas/property.schema';
-import { addListing } from '../services/addListing.service';
+import { PropertySchema } from '../schemas/property.schema.js';
+import { addListing } from '../services/addListing.service.js';
 
 export async function addListingController(req: Request, res: Response, next: NextFunction) {
     const result = PropertySchema.safeParse(req.body);

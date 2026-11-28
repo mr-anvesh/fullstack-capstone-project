@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { loginUser, registerUser } from '../services/user.service';
+import { loginUser, registerUser } from '../services/user.service.js';
 
 export async function registerUserController(req: Request, res: Response) {
   const { email, name, password } = req.body;

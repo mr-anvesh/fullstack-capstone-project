@@ -1,5 +1,5 @@
-import { client } from "../config/redis";
-import { db } from "../prisma/db";
+import { client } from "../config/redis.js";
+import { db } from "../prisma/db.js";
 
 export async function deleteListing(id : string) {
     const listing = await db.orm.public.Properties.first({ id });

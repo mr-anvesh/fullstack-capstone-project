@@ -1,4 +1,4 @@
-import { client } from '../config/redis';
+import { client } from '../config/redis.js';
 
 const ttl = 24 * 3600;
 

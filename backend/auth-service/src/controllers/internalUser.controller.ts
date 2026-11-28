@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { db } from '../prisma/db';
+import { db } from '../prisma/db.js';
 
 export async function getUserEmail(req: Request<{ id: string }>, res: Response) {
   const token = process.env.INTERNAL_API_TOKEN;

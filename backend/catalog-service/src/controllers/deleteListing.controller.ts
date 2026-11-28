@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { deleteListing } from '../services/deleteListing.service';
+import { deleteListing } from '../services/deleteListing.service.js';
 
 export async function deleteListingController(req: Request, res: Response, next: NextFunction) {
     try {

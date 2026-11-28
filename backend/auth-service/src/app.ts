@@ -1,6 +1,6 @@
 import express from 'express';
-import { loginUserController, registerUserController } from './controllers/auth.controller';
-import { getUserEmail } from './controllers/internalUser.controller';
+import { loginUserController, registerUserController } from './controllers/auth.controller.js';
+import { getUserEmail } from './controllers/internalUser.controller.js';
 
 const app = express();
 const authRouter = express.Router();

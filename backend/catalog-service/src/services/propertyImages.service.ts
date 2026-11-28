@@ -1,4 +1,4 @@
-import { db } from "../prisma/db";
+import { db } from "../prisma/db.js";
 
 export async function getPropertyImageUrls(propertyId: string): Promise<string[]> {
   const images = await db.orm.public.PropertyImageUrl

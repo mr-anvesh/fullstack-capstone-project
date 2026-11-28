@@ -1,6 +1,6 @@
-import { client } from "../config/redis";
-import { db } from "../prisma/db";
-import { getPropertyImageUrls } from "./propertyImages.service";
+import { client } from "../config/redis.js";
+import { db } from "../prisma/db.js";
+import { getPropertyImageUrls } from "./propertyImages.service.js";
 
 // Implement CACHE-ASIDE Pattern
 export async function getuserListings(userId: string) {

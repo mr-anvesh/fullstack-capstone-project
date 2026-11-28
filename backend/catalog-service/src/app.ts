@@ -1,11 +1,10 @@
 import express from 'express';
-import { addListingController } from './controllers/addListing.controller';
-import { deleteListingController } from './controllers/deleteListing.controller';
-import { getListingByUserController } from './controllers/getListingByUser.controller';
-import { listingByIdController } from './controllers/listingById.controller';
-import { listingsByLocationController } from './controllers/listingsByLocation.controller';
-import { updateListingController } from './controllers/updateListing.controller';
-import { connectRedis } from './config/redis';
+import { addListingController } from './controllers/addListing.controller.js';
+import { deleteListingController } from './controllers/deleteListing.controller.js';
+import { getListingByUserController } from './controllers/getListingByUser.controller.js';
+import { listingByIdController } from './controllers/listingById.controller.js';
+import { listingsByLocationController } from './controllers/listingsByLocation.controller.js';
+import { updateListingController } from './controllers/updateListing.controller.js';
 
 const app = express();
 const router = express.Router();
@@ -20,8 +19,6 @@ router.patch('/listings/update', updateListingController);
 router.post('/listings/delete', deleteListingController);
 
 app.use(router);
-
-await connectRedis();
 
 export default app;
 

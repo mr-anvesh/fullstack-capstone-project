@@ -1,7 +1,7 @@
-import { client } from "../config/redis";
-import { db } from "../prisma/db";
-import type { Property } from "../schemas/property.schema";
-import { replacePropertyImageUrls } from "./propertyImages.service";
+import { client } from "../config/redis.js";
+import { db } from "../prisma/db.js";
+import type { Property } from "../schemas/property.schema.js";
+import { replacePropertyImageUrls } from "./propertyImages.service.js";
 
 export async function addListing(listingData: Property) {
   const { imageUrls, ...propertyData } = listingData;

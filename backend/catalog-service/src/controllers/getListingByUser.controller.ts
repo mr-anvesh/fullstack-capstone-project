@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { getuserListings } from '../services/getListingByUser.service';
+import { getuserListings } from '../services/getListingByUser.service.js';
 
 export async function getListingByUserController(req: Request, res: Response, next: NextFunction) {
     try {

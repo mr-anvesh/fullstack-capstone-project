@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { db } from '../prisma/db';
-import { publishNotification } from '../events/event.publisher';
+import { db } from '../prisma/db.js';
+import { publishNotification } from '../events/event.publisher.js';
 
 export async function registerUser(email: string, name: string, password: string) {
   const existingUser = await db.orm.public.User.first({ email });

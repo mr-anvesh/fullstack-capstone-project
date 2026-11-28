@@ -1,7 +1,7 @@
-import { db } from "../prisma/db";
-import type { Property } from "../schemas/property.schema";
-import { client } from "../config/redis";
-import { getPropertyImageUrls } from "./propertyImages.service";
+import { db } from "../prisma/db.js";
+import type { Property } from "../schemas/property.schema.js";
+import { client } from "../config/redis.js";
+import { getPropertyImageUrls } from "./propertyImages.service.js";
 
 // Implement CACHE-ASIDE Pattern
 export async function listingById(id: string): Promise<Property | null> {

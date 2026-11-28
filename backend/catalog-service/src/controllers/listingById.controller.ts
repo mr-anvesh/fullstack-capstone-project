@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { listingById } from '../services/listingById.service';
+import { listingById } from '../services/listingById.service.js';
 
 export async function listingByIdController(req: Request, res: Response, next: NextFunction) {
     try {
