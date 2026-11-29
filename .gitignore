@@ -39,3 +39,4 @@ Thumbs.db
 .cache/
 .eslintcache
 
+*.pem
