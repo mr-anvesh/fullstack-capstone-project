@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Search, Bell, Menu, User, Sun, Moon, MessageCircle } from 'lucide-react';
+import { Search, Bell, Menu, User, Sun, Moon } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -14,7 +14,7 @@ import { getNotifications, markNotificationRead, markAllNotificationsRead, type 
 export default function Header() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { currentUser, logout } = useAuth();
+  const { currentUser, switchRole, logout } = useAuth();
   const { dark, toggle } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -57,10 +57,13 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
-  // Fetch notifications when logged in as host
+  // Fetch notifications when logged in
   useEffect(() => {
     if (!currentUser) { setNotifications([]); return; }
-    getNotifications().then(setNotifications).catch(() => {});
+    const load = () => { getNotifications().then(setNotifications).catch(() => {}); };
+    load();
+    window.addEventListener('notifications-updated', load);
+    return () => window.removeEventListener('notifications-updated', load);
   }, [currentUser]);
 
   const unreadCount = notifications.filter(n => !n.is_read).length;
@@ -391,23 +394,18 @@ export default function Header() {
                       <div className="px-4 py-3 border-b border-hairline-soft">
                         <p className="text-sm font-semibold text-ink">{currentUser.name}</p>
                         <p className="text-xs text-muted">{currentUser.email}</p>
-                        <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-surface-strong text-muted">
-                          {currentUser.role}
-                        </span>
                       </div>
                       <div className="px-2 py-1">
                         <Link href="/trips" className="block px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors" onClick={() => setShowUserMenu(false)}>My trips</Link>
-                        <button
+                        {/* <button
                           className="w-full text-left flex items-center gap-2 px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors"
                           onClick={() => { setShowUserMenu(false); window.dispatchEvent(new CustomEvent('open-chat')); }}
                         >
                           <MessageCircle size={15} />
                           Messages
-                        </button>
+                        </button> */}
                         <Link href="/wishlist" className="block px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors" onClick={() => setShowUserMenu(false)}>Wishlists</Link>
-                        {currentUser.role === 'HOST' && (
-                          <Link href="/hosting" className="block px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors" onClick={() => setShowUserMenu(false)}>Host dashboard</Link>
-                        )}
+                        <Link href="/hosting" className="block px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors font-medium text-primary" onClick={() => { if (currentUser.role !== 'HOST') switchRole('HOST'); setShowUserMenu(false); }}>Host dashboard</Link>
                       </div>
                       <div className="border-t border-hairline-soft px-2 py-1">
                         <button onClick={() => { logout(); setShowUserMenu(false); }} className="w-full text-left px-2 py-2 text-sm text-ink hover:bg-surface-soft rounded-lg transition-colors">

@@ -74,11 +74,16 @@ function HomeContentInner() {
     fetchPage(1, true);
   }, [searchKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Wishlist IDs (best-effort)
+  // Wishlist IDs (best-effort with reactive listener)
   useEffect(() => {
-    getWishlist()
-      .then(items => setWishlistedIds(new Set(items.map(w => w.listing_id))))
-      .catch(() => {});
+    const loadWishlist = () => {
+      getWishlist()
+        .then(items => setWishlistedIds(new Set(items.map(w => w.listing_id))))
+        .catch(() => {});
+    };
+    loadWishlist();
+    window.addEventListener('wishlist-updated', loadWishlist);
+    return () => window.removeEventListener('wishlist-updated', loadWishlist);
   }, []);
 
   // IntersectionObserver — trigger next page when sentinel enters viewport

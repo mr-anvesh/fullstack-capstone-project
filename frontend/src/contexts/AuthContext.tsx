@@ -7,6 +7,7 @@ interface AuthContextValue {
   currentUser: AuthUser | null;
   loading: boolean;
   setAuth: (data: TokenResponse) => void;
+  switchRole: (role: 'GUEST' | 'HOST') => void;
   logout: () => void;
 }
 
@@ -14,6 +15,7 @@ const AuthContext = createContext<AuthContextValue>({
   currentUser: null,
   loading: true,
   setAuth: () => {},
+  switchRole: () => {},
   logout: () => {},
 });
 
@@ -47,6 +49,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setCurrentUser(user);
   }, []);
 
+  const switchRole = useCallback((newRole: 'GUEST' | 'HOST') => {
+    setCurrentUser((prev) => {
+      if (!prev) return null;
+      const updated: AuthUser = { ...prev, role: newRole };
+      localStorage.setItem('authUser', JSON.stringify(updated));
+      localStorage.setItem(`userRole_${prev.id}`, newRole);
+      return updated;
+    });
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem('token');
     localStorage.removeItem('authUser');
@@ -54,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ currentUser, loading, setAuth, logout }}>
+    <AuthContext.Provider value={{ currentUser, loading, setAuth, switchRole, logout }}>
       {children}
     </AuthContext.Provider>
   );

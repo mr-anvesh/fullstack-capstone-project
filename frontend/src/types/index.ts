@@ -68,6 +68,8 @@ export interface ListingCard {
   images: ListingImage[];
   host_id?: string;
   max_guests?: number;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface ListingDetail {

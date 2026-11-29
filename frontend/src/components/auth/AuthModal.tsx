@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { X, Loader2, Eye, EyeOff } from 'lucide-react';
 import { login, signup } from '@/lib/api';
+import { DEMO_CREDENTIALS } from '@/lib/constants';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 
@@ -133,9 +134,39 @@ export default function AuthModal({ onClose, initialMode = 'login' }: AuthModalP
           </div>
 
           {mode === 'login' && (
-            <div className="mt-4 p-3 bg-surface-soft rounded-[8px] text-xs text-muted">
-              <strong className="text-ink">Demo accounts:</strong> priya@example.com (Host) · vikram@example.com (Guest)<br />
-              Password: <strong className="text-ink">password123</strong>
+            <div className="mt-5 p-3.5 bg-surface-soft rounded-[10px] border border-hairline-soft">
+              <p className="text-xs font-semibold text-ink mb-2">⚡ Quick demo login:</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm({
+                      name: DEMO_CREDENTIALS.host.name,
+                      email: DEMO_CREDENTIALS.host.email,
+                      password: DEMO_CREDENTIALS.host.password,
+                    });
+                  }}
+                  className="flex-1 text-xs py-2 px-2.5 rounded-[6px] border border-hairline bg-canvas hover:border-ink text-ink font-medium transition-colors text-center"
+                >
+                  Fill Demo Host ({DEMO_CREDENTIALS.host.name})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm({
+                      name: DEMO_CREDENTIALS.guest.name,
+                      email: DEMO_CREDENTIALS.guest.email,
+                      password: DEMO_CREDENTIALS.guest.password,
+                    });
+                  }}
+                  className="flex-1 text-xs py-2 px-2.5 rounded-[6px] border border-hairline bg-canvas hover:border-ink text-ink font-medium transition-colors text-center"
+                >
+                  Fill Demo Guest ({DEMO_CREDENTIALS.guest.name})
+                </button>
+              </div>
+              <p className="text-[11px] text-muted mt-2">
+                Password: <strong className="text-ink">{DEMO_CREDENTIALS.host.password}</strong>
+              </p>
             </div>
           )}
         </div>

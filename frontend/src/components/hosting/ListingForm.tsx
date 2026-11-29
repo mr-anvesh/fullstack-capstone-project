@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, X, Loader2, Upload, ImageIcon } from 'lucide-react';
 import { getAmenities, createListing, updateListing, uploadImage } from '@/lib/api';
 import { useToast } from '@/contexts/ToastContext';
-import { PROPERTY_TYPES } from '@/lib/constants';
+import { PROPERTY_TYPES, CITY_COORDINATES } from '@/lib/constants';
 import type { ListingDetail, Amenity } from '@/types';
 
 interface ListingFormProps {
@@ -68,13 +68,38 @@ export default function ListingForm({ listing, mode }: ListingFormProps) {
     }
   };
 
+  const handleLocationChange = (loc: string) => {
+    set('location', loc);
+    if (!form.latitude && !form.longitude) {
+      const cityKey = Object.keys(CITY_COORDINATES).find((c) =>
+        loc.toLowerCase().includes(c.toLowerCase())
+      );
+      if (cityKey) {
+        set('latitude', CITY_COORDINATES[cityKey].lat);
+        set('longitude', CITY_COORDINATES[cityKey].lng);
+      }
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    let lat = Number(form.latitude);
+    let lng = Number(form.longitude);
+    if (lat === 0 && lng === 0) {
+      const cityKey = Object.keys(CITY_COORDINATES).find((c) =>
+        form.location.toLowerCase().includes(c.toLowerCase())
+      );
+      if (cityKey) {
+        lat = CITY_COORDINATES[cityKey].lat;
+        lng = CITY_COORDINATES[cityKey].lng;
+      }
+    }
+
     const payload = {
       ...form,
-      latitude: Number(form.latitude),
-      longitude: Number(form.longitude),
+      latitude: lat,
+      longitude: lng,
       price_per_night: Number(form.price_per_night),
       max_guests: Number(form.max_guests),
       bedrooms: Number(form.bedrooms),
@@ -153,8 +178,8 @@ export default function ListingForm({ listing, mode }: ListingFormProps) {
               <input
                 required
                 value={form.location}
-                onChange={(e) => set('location', e.target.value)}
-                placeholder="City, Country"
+                onChange={(e) => handleLocationChange(e.target.value)}
+                placeholder="City, Country (e.g. Goa, India)"
                 className={inputClass}
               />
             </div>
