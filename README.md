@@ -6,5 +6,6 @@
 - [x] add redis for search caching based on location, user
 - [x] add rabbitmq
 - [x] add nodemailer
-- [ ] add DOCKER
-- [ ] add gRPC
+- [x] add DOCKER
+- [ ] add CI
+- [ ] add CD
