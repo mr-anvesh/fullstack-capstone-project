@@ -4,9 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "tsc && node dist/index.js",
-    "dev": "ts-node src/index.ts",
-    "build": "tsc"
+    "build": "tsc --types node",
+    "start": "node --env-file-if-exists=.env dist/server.js"
   },
   "keywords": [],
   "type": "module",
