@@ -1,0 +1,70 @@
+services:
+  auth-service:
+    build: ./backend/auth-service
+    env_file: ./backend/auth-service/.env
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  booking-service:
+    build: ./backend/booking-service
+    env_file: ./backend/booking-service/.env
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  catalog-service:
+    build: ./backend/catalog-service
+    env_file: ./backend/catalog-service/.env
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  notification-service:
+    build: ./backend/notification-service
+    env_file: ./backend/notification-service/.env
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  gateway:
+    build: ./backend/gateway
+    env_file: ./backend/gateway/.env
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      - auth-service
+      - booking-service
+      - catalog-service
+
+  redis:
+    build: ./infra/redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    build: ./infra/rabbitmq
+    env_file: ./infra/rabbitmq/.env
+    hostname: rabbitmq
+    restart: unless-stopped
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  rabbitmq-data:
