@@ -1,0 +1,16 @@
+# Apply with docker-compose.yml using --no-build.
+services:
+  auth-service:
+    image: docker.io/anvesh100/fullstack-capstone-project:auth-service-latest
+  booking-service:
+    image: docker.io/anvesh100/fullstack-capstone-project:booking-service-latest
+  catalog-service:
+    image: docker.io/anvesh100/fullstack-capstone-project:catalog-service-latest
+  notification-service:
+    image: docker.io/anvesh100/fullstack-capstone-project:notification-service-latest
+  gateway:
+    image: docker.io/anvesh100/fullstack-capstone-project:gateway-latest
+  redis:
+    image: redis:7-alpine
+  rabbitmq:
+    image: rabbitmq:4
