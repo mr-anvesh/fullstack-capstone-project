@@ -7,5 +7,5 @@
 - [x] add rabbitmq
 - [x] add nodemailer
 - [x] add DOCKER
-- [ ] add CI
-- [ ] add CD
+- [x] add CI
+- [x] add CD

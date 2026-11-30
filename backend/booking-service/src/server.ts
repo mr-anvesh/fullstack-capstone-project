@@ -1,3 +1,9 @@
 import app from "./app.js";
+import { redis } from './config/redis.js';
 
-app.listen(process.env.PORT || 4002);
+(async () => {
+    await redis.connect();
+    app.listen(process.env.PORT, () => {
+    console.log(`Booking Service Started at PORT : ${process.env.PORT}`);
+    });
+})();
